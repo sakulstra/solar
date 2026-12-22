@@ -912,18 +912,18 @@ impl<'gcx, 'ctx> FunctionLowerer<'gcx, 'ctx> {
         };
 
         // if length == 0 { panic(EmptyArrayPop) }
-        // sstore(array_slot, length - 1)
         // clear(element[length - 1])
+        // sstore(array_slot, length - 1)
         let length = self.builder.sload(base.slot);
         let zero = self.builder.imm(0);
         let empty = self.builder.eq(length, zero);
         self.builder.panic_if(empty, PanicCode::EmptyArrayPop);
         let one = self.builder.imm(1);
         let last = self.builder.sub(length, one);
-        self.builder.sstore(base.slot, last);
         let access =
             self.storage_array_element_access(base.slot, last, element, None, expr.span)?;
         self.clear_storage_access(element, access, expr.span)?;
+        self.builder.sstore(base.slot, last);
         Some(())
     }
 

@@ -191,7 +191,6 @@ fn @pop() {
     jumpi v1, bb1, bb2
   bb2:                                            ; preds = bb0
     v2 = sub v0, 1
-    sstore 2, v2 !metadata(storage=slot(2))
     v4 = add v2, v2
     v5 = add v4, 0x405787fa12a823e0f2b7631cc41b3ba8828b3321ca811111fa75cd3aa3bb5ace
     sstore v5, 0 !metadata(storage=offset(v4, 0x405787fa12a823e0f2b7631cc41b3ba8828b3321ca811111fa75cd3aa3bb5ace))
@@ -213,6 +212,7 @@ fn @pop() {
     v17 = ne v15, 0
     jumpi v17, bb4, bb5
   bb5:                                            ; preds = bb3
+    sstore 2, v2 !metadata(storage=slot(2))
     stop
   bb4:                                            ; preds = bb3
     sstore v16, 0 !metadata(storage=symbolic(v16))

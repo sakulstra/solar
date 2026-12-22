@@ -38,10 +38,10 @@ fn @read(arg0: i256, arg1: i256) -> i256 [selector=0x75080997, abi_params=[uint2
     v16 = eq v15, 0
     icall panic_if<0x31>, v16
     v17 = sub v15, 1
-    sstore 0, v17 !metadata(storage=slot(0))
     v18 = storage_array_data_slot 0
     v19 = add v18, v17
     sstore v19, 0 !metadata(storage=symbolic(v19))
+    sstore 0, v17 !metadata(storage=slot(0))
     jump bb10
   bb10:                                           ; preds = bb8
     jump bb6

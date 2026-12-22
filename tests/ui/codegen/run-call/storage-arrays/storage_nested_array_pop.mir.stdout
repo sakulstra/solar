@@ -235,7 +235,6 @@ fn @test() -> struct0 [selector=0xf8a8fd6d, abi_params=[], abi_returns=[word, wo
     v169 = eq v168, 0
     icall panic_if<0x31>, v169
     v170 = sub v168, 1
-    sstore 1, v170 !metadata(storage=slot(1))
     v171 = storage_array_data_slot 1
     v172 = add v171, v170
     v173 = sload v172 !metadata(storage=symbolic(v172))
@@ -246,6 +245,7 @@ fn @test() -> struct0 [selector=0xf8a8fd6d, abi_params=[], abi_returns=[word, wo
     v177 = zext i1 v176 to i256
     v178 = add v174, v177
     clear_storage_words v172, 0, v178
+    sstore 1, v170 !metadata(storage=slot(1))
     jump bb38
   bb38:                                           ; preds = bb36
     jump bb35
@@ -257,7 +257,6 @@ fn @test() -> struct0 [selector=0xf8a8fd6d, abi_params=[], abi_returns=[word, wo
     v132 = eq v131, 0
     icall panic_if<0x31>, v132
     v133 = sub v131, 1
-    sstore 1, v133 !metadata(storage=slot(1))
     v134 = storage_array_data_slot 1
     v135 = add v134, v133
     v136 = sload v135 !metadata(storage=symbolic(v135))
@@ -268,6 +267,7 @@ fn @test() -> struct0 [selector=0xf8a8fd6d, abi_params=[], abi_returns=[word, wo
     v140 = zext i1 v139 to i256
     v141 = add v137, v140
     clear_storage_words v135, 0, v141
+    sstore 1, v133 !metadata(storage=slot(1))
     jump bb32
   bb32:                                           ; preds = bb30
     jump bb29
@@ -279,7 +279,6 @@ fn @test() -> struct0 [selector=0xf8a8fd6d, abi_params=[], abi_returns=[word, wo
     v96 = eq v95, 0
     icall panic_if<0x31>, v96
     v97 = sub v95, 1
-    sstore 1, v97 !metadata(storage=slot(1))
     v98 = storage_array_data_slot 1
     v99 = add v98, v97
     v100 = sload v99 !metadata(storage=symbolic(v99))
@@ -290,6 +289,7 @@ fn @test() -> struct0 [selector=0xf8a8fd6d, abi_params=[], abi_returns=[word, wo
     v104 = zext i1 v103 to i256
     v105 = add v101, v104
     clear_storage_words v99, 0, v105
+    sstore 1, v97 !metadata(storage=slot(1))
     jump bb26
   bb26:                                           ; preds = bb24
     jump bb23
@@ -301,7 +301,6 @@ fn @test() -> struct0 [selector=0xf8a8fd6d, abi_params=[], abi_returns=[word, wo
     v61 = eq v60, 0
     icall panic_if<0x31>, v61
     v62 = sub v60, 1
-    sstore 1, v62 !metadata(storage=slot(1))
     v63 = storage_array_data_slot 1
     v64 = add v63, v62
     v65 = sload v64 !metadata(storage=symbolic(v64))
@@ -312,6 +311,7 @@ fn @test() -> struct0 [selector=0xf8a8fd6d, abi_params=[], abi_returns=[word, wo
     v69 = zext i1 v68 to i256
     v70 = add v66, v69
     clear_storage_words v64, 0, v70
+    sstore 1, v62 !metadata(storage=slot(1))
     jump bb20
   bb20:                                           ; preds = bb18
     jump bb17

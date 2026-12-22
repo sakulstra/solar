@@ -751,7 +751,6 @@ fn @checkAfterPop(arg0: i256) -> i1 [selector=0x492e3661, abi_params=[uint256], 
     v25 = eq v24, 0
     icall panic_if<0x31>, v25
     v26 = sub v24, 1
-    sstore 0, v26 !metadata(storage=slot(0))
     v27 = storage_array_data_slot 0
     v28 = div v26, 32
     v29 = add v27, v28
@@ -765,11 +764,11 @@ fn @checkAfterPop(arg0: i256) -> i1 [selector=0x492e3661, abi_params=[uint256], 
     v37 = shl 0, v32
     v38 = or v36, v37
     sstore v29, v38 !metadata(storage=symbolic(v29))
+    sstore 0, v26 !metadata(storage=slot(0))
     v39 = sload 0 !metadata(storage=slot(0))
     v40 = eq v39, 0
     icall panic_if<0x31>, v40
     v41 = sub v39, 1
-    sstore 0, v41 !metadata(storage=slot(0))
     v42 = storage_array_data_slot 0
     v43 = div v41, 32
     v44 = add v42, v43
@@ -783,6 +782,7 @@ fn @checkAfterPop(arg0: i256) -> i1 [selector=0x492e3661, abi_params=[uint256], 
     v52 = shl 0, v47
     v53 = or v51, v52
     sstore v44, v53 !metadata(storage=symbolic(v44))
+    sstore 0, v41 !metadata(storage=slot(0))
     v54 = checked_sub uint256, v0, 2
     v55 = mul v54, 1
     v56 = eq 1, 0

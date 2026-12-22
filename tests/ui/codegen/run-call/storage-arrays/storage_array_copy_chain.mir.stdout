@@ -63,10 +63,10 @@ fn @constructor() [constructor] {
     v39 = eq v38, 0
     icall panic_if<0x31>, v39
     v40 = sub v38, 1
-    sstore 0, v40 !metadata(storage=slot(0))
     v41 = storage_array_data_slot 0
     v42 = add v41, v40
     sstore v42, 0 !metadata(storage=symbolic(v42))
+    sstore 0, v40 !metadata(storage=slot(0))
     ret
   bb7:                                            ; preds = bb6
     v31 = shl v29, 5

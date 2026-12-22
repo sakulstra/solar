@@ -52,10 +52,10 @@ fn @arrayPush() -> i256 [selector=0x47f6ac11, abi_params=[], abi_returns=[word],
     v6 = eq v5, 0
     icall panic_if<0x31>, v6
     v7 = sub v5, 1
-    sstore 1, v7 !metadata(storage=slot(1))
     v8 = storage_array_data_slot 1
     v9 = add v8, v7
     sstore v9, 0 !metadata(storage=symbolic(v9))
+    sstore 1, v7 !metadata(storage=slot(1))
     mstore 0, 1 !metadata(memory=scratch)
     v10 = keccak256 0, 32 !metadata(memory=scratch)
     sstore v10, 0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff !metadata(storage=symbolic(v10))

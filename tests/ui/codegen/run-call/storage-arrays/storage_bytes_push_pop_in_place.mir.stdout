@@ -1580,7 +1580,6 @@ fn @pushPopWords(arg0: i256) -> struct3 [selector=0x068eaf65, abi_params=[uint25
     v26 = eq v25, 0
     icall panic_if<0x31>, v26
     v27 = sub v25, 1
-    sstore 4, v27 !metadata(storage=slot(4))
     v28 = storage_array_data_slot 4
     v29 = div v27, 32
     v30 = add v28, v29
@@ -1594,6 +1593,7 @@ fn @pushPopWords(arg0: i256) -> struct3 [selector=0x068eaf65, abi_params=[uint25
     v38 = shl 0, v33
     v39 = or v37, v38
     sstore v30, v39 !metadata(storage=symbolic(v30))
+    sstore 4, v27 !metadata(storage=slot(4))
     v40 = sload 4 !metadata(storage=slot(4))
     v41 = sload 4 !metadata(storage=slot(4))
     v42 = checked_sub uint256, v41, 1

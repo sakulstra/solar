@@ -83,10 +83,10 @@ fn @pop() [selector=0xa4ece52c, abi_params=[], abi_returns=[], abi_return_params
     v1 = eq v0, 0
     icall panic_if<0x31>, v1
     v2 = sub v0, 1
-    sstore 3, v2 !metadata(storage=slot(3))
     v3 = storage_array_data_slot 3
     v4 = add v3, v2
     sstore v4, 0 !metadata(storage=symbolic(v4))
+    sstore 3, v2 !metadata(storage=slot(3))
     ret
 }
 
